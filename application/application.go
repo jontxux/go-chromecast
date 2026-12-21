@@ -1365,7 +1365,10 @@ func (a *Application) startStreamingServer() error {
 // options, so they can add to them or override them.
 func transcodeArgs(filename string, extraArgs []string) []string {
 	args := []string{
-		"-re", // encode at 1x playback speed, to not burn the CPU
+		// No -re: at 1x the chromecast never gets more than a couple of
+		// seconds ahead, and any hiccup leaves it buffering. ffmpeg can go
+		// as fast as the chromecast reads, which stops once it has some
+		// 20 seconds buffered, so the CPU is only busy while it fills.
 		"-i", filename,
 		"-vcodec", "h264",
 		"-acodec", "aac",

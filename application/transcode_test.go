@@ -9,7 +9,7 @@ import (
 func TestTranscodeArgs(t *testing.T) {
 	t.Run("without extra arguments", func(t *testing.T) {
 		args := transcodeArgs("video.mkv", nil)
-		require.Equal(t, []string{"-re", "-i", "video.mkv"}, args[:3])
+		require.Equal(t, []string{"-i", "video.mkv"}, args[:2])
 		require.Equal(t, "pipe:1", args[len(args)-1])
 	})
 
